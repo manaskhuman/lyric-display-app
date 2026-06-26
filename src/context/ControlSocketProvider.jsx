@@ -422,6 +422,13 @@ export const ControlSocketProvider = ({ children, role = 'control' }) => {
     const emitRequestActionLog = useCallback((payload = {}) => {
         return createEmitFunction('requestActionLog')(payload);
     }, [createEmitFunction]);
+    // [bible-module] Live scripture highlight.
+    const emitHighlightSet = useCallback((payload = {}) => {
+        return createEmitFunction('highlightSet')(payload);
+    }, [createEmitFunction]);
+    const emitHighlightClear = useCallback(() => {
+        return createEmitFunction('highlightClear')();
+    }, [createEmitFunction]);
     const emitActionLogClear = useCallback(() => {
         return createEmitFunction('actionLogClear')();
     }, [createEmitFunction]);
@@ -604,6 +611,8 @@ export const ControlSocketProvider = ({ children, role = 'control' }) => {
         emitLiveSafetySet,
         emitRequestActionLog,
         emitActionLogClear,
+        emitHighlightSet, // [bible-module]
+        emitHighlightClear, // [bible-module]
         connectionStatus,
         authStatus,
         forceReconnect,

@@ -21,6 +21,7 @@ const TimeDisplay = React.lazy(() => import('./pages/TimeDisplay'));
 const OutputPage = React.lazy(() => import('./pages/OutputPage'));
 const ObsSetup = React.lazy(() => import('./pages/ObsSetup'));
 const NewSongCanvas = React.lazy(() => import('./components/NewSongCanvas'));
+const Scripture = React.lazy(() => import('./pages/Scripture')); // [bible-module]
 const TimerControlModule = React.lazy(() => import('./components/TimerControlModule'));
 
 const ElectronModalBridge = React.lazy(() => import('./components/bridges/ElectronModalBridge'));
@@ -82,6 +83,12 @@ function AppRoutes() {
             <Route key={outputId} path={`/${outputId}`} element={<OutputPage outputId={outputId} />} />
           ))}
           <Route path="/stage" element={<Stage />} />
+          {/* [bible-module] Scripture control view */}
+          <Route path="/scripture" element={
+            <ConditionalDesktopShell>
+              <Scripture />
+            </ConditionalDesktopShell>
+          } />
           <Route path="/time" element={<TimeDisplay />} />
           <Route path="/obs-setup" element={
             <ConditionalDesktopShell>

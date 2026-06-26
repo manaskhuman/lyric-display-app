@@ -208,3 +208,25 @@ export const useSetOutputEnabledAction = () =>
         (state) => state.setOutputEnabled,
         shallow
     );
+
+// [bible-module] Scripture module state + actions.
+export const useScriptureState = () =>
+    useStoreWithEqualityFn(
+        useLyricsStore,
+        (state) => ({
+            scriptureTranslations: state.scriptureTranslations,
+            scriptureParallelMode: state.scriptureParallelMode,
+            currentPassage: state.currentPassage,
+            verseCursor: state.verseCursor,
+            scriptureHighlight: state.scriptureHighlight,
+            setScriptureTranslations: state.setScriptureTranslations,
+            setScriptureParallelMode: state.setScriptureParallelMode,
+            setCurrentPassage: state.setCurrentPassage,
+            clearCurrentPassage: state.clearCurrentPassage,
+            setVerseCursor: state.setVerseCursor,
+            advanceVerse: state.advanceVerse,
+            setScriptureHighlight: state.setScriptureHighlight,
+            clearScriptureHighlight: state.clearScriptureHighlight,
+        }),
+        shallow
+    );

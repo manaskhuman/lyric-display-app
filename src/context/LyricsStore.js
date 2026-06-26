@@ -15,6 +15,7 @@ import { createPreferencesSlice } from './lyricsStore/preferencesSlice.js';
 import { createSetlistSlice } from './lyricsStore/setlistSlice.js';
 import { createStageSlice } from './lyricsStore/stageSlice.js';
 import { createTimerSlice } from './lyricsStore/timerSlice.js';
+import { createScriptureSlice } from './lyricsStore/scriptureSlice.js'; // [bible-module]
 
 export { createDefaultOutputSettings, defaultOutput1Settings, defaultOutput2Settings } from './lyricsStore/outputSlice.js';
 export { defaultStageSettings } from './lyricsStore/stageSlice.js';
@@ -156,6 +157,7 @@ const useLyricsStore = create(
       ...createStageSlice(set),
       ...createTimerSlice(set, normalizePaintSettingUpdates),
       ...createOutputSlice(set, get, normalizePaintSettingUpdates),
+      ...createScriptureSlice(set, get), // [bible-module]
     }),
     {
       name: 'lyrics-store',
@@ -179,6 +181,9 @@ const useLyricsStore = create(
           autoplaySettings: state.autoplaySettings,
           lyricsTimestamps: state.lyricsTimestamps,
           hasSeenIntelligentAutoplayInfo: state.hasSeenIntelligentAutoplayInfo,
+          // [bible-module] remember translation selection across sessions
+          scriptureTranslations: state.scriptureTranslations,
+          scriptureParallelMode: state.scriptureParallelMode,
           ...partializeOutputState(state),
         };
 

@@ -318,6 +318,16 @@ const useSocketEvents = (role) => {
       useLyricsStore.getState().setIsOutputOn(state);
     });
 
+    // [bible-module] Live scripture highlight broadcast (last-write-wins).
+    socket.on('highlightUpdate', (payload) => {
+      const store = useLyricsStore.getState();
+      if (payload && payload.verseRef) {
+        store.setScriptureHighlight(payload);
+      } else {
+        store.clearScriptureHighlight();
+      }
+    });
+
     socket.on('individualOutputToggle', (payload) => {
       if (!isPlainObject(payload) || !isOutputId(payload.output) || typeof payload.enabled !== 'boolean') {
         return;
