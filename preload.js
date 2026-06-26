@@ -374,6 +374,18 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getAutoplayDefaults: () => ipcRenderer.invoke('preferences:get-autoplay-defaults'),
     getAdvancedSettings: () => ipcRenderer.invoke('preferences:get-advanced-settings'),
     getFileHandling: () => ipcRenderer.invoke('preferences:get-file-handling')
+  },
+  // [bible-module] Bible module IPC bridge
+  bible: {
+    listBooks: () => ipcRenderer.invoke('bible:books'),
+    listTranslations: () => ipcRenderer.invoke('bible:translations:list'),
+    removeTranslation: (id) => ipcRenderer.invoke('bible:translations:remove', { id }),
+    fetchCatalog: (url) => ipcRenderer.invoke('bible:catalog:fetch', { url }),
+    installTranslation: (entry) => ipcRenderer.invoke('bible:translations:install', { entry }),
+    lookup: (translationId, reference) => ipcRenderer.invoke('bible:lookup', { translationId, reference }),
+    getChapter: (translationId, book, chapter) => ipcRenderer.invoke('bible:chapter', { translationId, book, chapter }),
+    getVerse: (translationId, book, chapter, verse) => ipcRenderer.invoke('bible:verse', { translationId, book, chapter, verse }),
+    search: (translationId, query, limit) => ipcRenderer.invoke('bible:search', { translationId, query, limit })
   }
 });
 

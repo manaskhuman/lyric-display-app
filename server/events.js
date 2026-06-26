@@ -11,6 +11,7 @@ import { registerStageHandlers } from './realtime/handlers/stageHandlers.js';
 import { registerDraftHandlers } from './realtime/handlers/draftHandlers.js';
 import { registerLiveSafetyHandlers } from './realtime/handlers/liveSafetyHandlers.js';
 import { registerActionLogHandlers } from './realtime/handlers/actionLogHandlers.js';
+import { registerHighlightHandlers } from './realtime/handlers/highlightHandlers.js'; // [bible-module]
 
 export { getOutputRegistry, hasOutput };
 
@@ -41,6 +42,7 @@ export default function registerSocketEvents(io, { hasPermission }) {
     registerDraftHandlers(context);
     registerLiveSafetyHandlers(context);
     registerActionLogHandlers(context);
+    registerHighlightHandlers(context); // [bible-module]
   });
 
   startConnectionStatsLogger();

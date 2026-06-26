@@ -34,6 +34,14 @@ export const state = {
     updatedAt: null,
     updatedBy: null,
   },
+  // [bible-module] Live scripture highlight on the shared output state.
+  highlight: {
+    verseRef: null,
+    ranges: [],
+    color: null,
+    setBy: null,
+    updatedAt: null,
+  },
 };
 
 export const ensureOutputExists = (outputId) => {
@@ -120,6 +128,7 @@ export function buildCurrentState(clientInfo) {
     isDesktopClient: clientInfo?.type === 'desktop',
     clientPermissions: clientInfo?.permissions || [],
     liveSafety: state.liveSafety,
+    highlight: state.highlight, // [bible-module]
     timestamp,
     syncTimestamp: timestamp,
   };
