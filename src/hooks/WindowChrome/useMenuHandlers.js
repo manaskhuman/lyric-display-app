@@ -212,6 +212,12 @@ const useMenuHandlers = (closeMenu) => {
     window.dispatchEvent(new Event('open-setlist-modal'));
   }, [closeMenu]);
 
+  // [bible-module] Open the Scripture control view.
+  const handleOpenScripture = useCallback(() => {
+    closeMenu();
+    navigate('/scripture');
+  }, [closeMenu, navigate]);
+
   const handlePreviewOutputs = useCallback(() => {
     closeMenu();
     showModal({
@@ -508,6 +514,7 @@ const useMenuHandlers = (closeMenu) => {
     handlePresentationImport,
     handleOpenOnlineLyricsSearch,
     handleOpenSetlist,
+    handleOpenScripture, // [bible-module]
     handlePreviewOutputs,
     handleSyncOutputs,
     handleOpenTimerControl,

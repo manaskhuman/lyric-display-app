@@ -17,7 +17,7 @@ const TOP_MENU_CONFIG = {
   edit: { count: 8, sub: [] },
   view: { count: 7, sub: [] },
   output: { count: 6, sub: [] },
-  tools: { count: 6, sub: [] },
+  tools: { count: 7, sub: [] }, // [bible-module] +1 for Scripture
   window: { count: 3, sub: [] },
   help: { count: 8, sub: [] },
 };
@@ -684,6 +684,8 @@ const TopMenuBar = () => {
                 <MenuItem ref={(el) => registerItemRef('tools', 3, el)} label="Connection Diagnostics" onClick={menuHandlers.handleConnectionDiagnostics} active={openMenu === 'tools' && activeIndex === 3} />
                 <MenuItem ref={(el) => registerItemRef('tools', 4, el)} label="Production Readiness" onClick={menuHandlers.handlePreServiceHealth} active={openMenu === 'tools' && activeIndex === 4} />
                 <MenuItem ref={(el) => registerItemRef('tools', 5, el)} label="Operator Action Log" onClick={menuHandlers.handleOperatorActionLog} active={openMenu === 'tools' && activeIndex === 5} />
+                {/* [bible-module] */}
+                <MenuItem ref={(el) => registerItemRef('tools', 6, el)} label="Scripture" onClick={menuHandlers.handleOpenScripture} disabled={isNewSongCanvas} active={openMenu === 'tools' && activeIndex === 6} title={isNewSongCanvas ? 'Only available in Control Panel' : undefined} />
               </div>
             )}
           </div>
