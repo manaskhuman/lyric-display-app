@@ -22,11 +22,33 @@ marked `// [bible-module]`.
 | 4 | `main/bible/` schema + query + manager (+tests) | ✅ done |
 | 5 | `main/bible/bibleCatalog.js` (+tests) | ✅ done. **Importer deferred** |
 | 6 | IPC (`main/ipc/bible.js`, preload) + server live highlight (+tests) | ✅ done |
-| 7 | Renderer React UI (store slice, Scripture page, output rendering, menu) | ⬜ not started — see renderer plan |
+| 7 | Renderer React UI (store slice, Scripture page, route, menu, highlight sync) | ✅ done — `npm run build` passes |
 
-**Tests:** 49 Bible/highlight unit tests pass (`npm run test:unit`). The full
-suite's only failure is `auth-permissions.test.js` (needs `jsonwebtoken` from the
-separate `server/` package — pre-existing, unrelated to the Bible work).
+**Tests:** 49 Bible/highlight unit tests pass (`npm run test:unit`). `npm run build`
+(vite) compiles cleanly. The full suite's only failure is `auth-permissions.test.js`
+(needs `jsonwebtoken` from the separate `server/` package — pre-existing, unrelated
+to the Bible work).
+
+### Task #7 — what shipped vs. what's still open
+
+Shipped (control side, fully building):
+- Scripture control page at `/scripture` (Tools ▸ Scripture): translation picker
+  (up to 3), reference + keyword search, book→chapter navigator, parallel verse
+  columns *in the control view*, verse-by-verse cursor, drag-to-highlight (emits),
+  pack manager (download/remove).
+- Store slice + selectors, ControlSocket `emitHighlightSet/Clear`, renderer
+  receives `highlightUpdate` into the store.
+- "Send to output" pushes verses through the existing lyric pipeline
+  (`lyricsLoad`/`lineUpdate`/`outputToggle`) — scripture displays on outputs now.
+
+Still open on the OUTPUT side (deferred — needs edits to `src/pages/OutputPage.jsx`,
+the 669-line render path, done carefully so lyric display isn't disturbed):
+- **Parallel columns on the projected output** (output currently shows the primary
+  translation as single-column lyric lines; control view already shows columns).
+- **`<mark>` highlight span on the projected output** (highlight state syncs to all
+  clients and shows in the control view, but the output page doesn't yet paint the
+  highlighted span — so "live highlight while preaching" is wired end-to-end except
+  the final visual render on the output screen).
 
 ## Resume in a fresh session — say:
 
