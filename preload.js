@@ -382,6 +382,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     removeTranslation: (id) => ipcRenderer.invoke('bible:translations:remove', { id }),
     fetchCatalog: (url) => ipcRenderer.invoke('bible:catalog:fetch', { url }),
     installTranslation: (entry) => ipcRenderer.invoke('bible:translations:install', { entry }),
+    sideloadTranslation: () => ipcRenderer.invoke('bible:translations:sideload'),
     lookup: (translationId, reference) => ipcRenderer.invoke('bible:lookup', { translationId, reference }),
     getChapter: (translationId, book, chapter) => ipcRenderer.invoke('bible:chapter', { translationId, book, chapter }),
     getVerse: (translationId, book, chapter, verse) => ipcRenderer.invoke('bible:verse', { translationId, book, chapter, verse }),

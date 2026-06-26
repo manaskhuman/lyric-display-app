@@ -261,6 +261,22 @@ function PackManagerModal({ dark, onClose, installed, onChanged }) {
     }
   };
 
+  const importFile = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      const res = await bible()?.sideloadTranslation();
+      if (res && res.success === false && !res.cancelled) {
+        setError(res.error || 'Import failed');
+      }
+      await onChanged();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const panel = dark ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-900';
   const installedIds = new Set(installed.map((t) => t.id));
 
@@ -306,9 +322,19 @@ function PackManagerModal({ dark, onClose, installed, onChanged }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[11px] opacity-50">
-          Importing copyrighted modules from local files is planned for a later update.
-        </p>
+        <div className="mt-4 border-t border-gray-500/20 pt-3">
+          <button
+            onClick={importFile}
+            disabled={busy}
+            className="w-full rounded-md border border-blue-500 px-3 py-2 text-sm text-blue-500 hover:bg-blue-500/10 disabled:opacity-50"
+          >
+            Import .sqlite pack…
+          </button>
+          <p className="mt-2 text-[11px] opacity-50">
+            Load a Bible pack file you already have. Parsing SWORD / MyBible / Zefania /
+            OSIS / USFM modules is planned for a later update.
+          </p>
+        </div>
       </div>
     </div>
   );

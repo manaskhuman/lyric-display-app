@@ -56,3 +56,6 @@ release/
 
 # NDI Companion App (separate repository, cloned here for development)
 lyricdisplay-ndi/
+
+# [bible-module] Built Bible packs (large binaries; generated via scripts/build-bible-pack.js)
+packs/

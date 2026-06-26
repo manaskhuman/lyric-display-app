@@ -2,9 +2,12 @@
 // each handler returns { success, ... }. Bridges the renderer to the main-process
 // data layer (bibleManager / bibleQuery / bibleCatalog).
 
-import { ipcMain, app } from 'electron';
+import { ipcMain, app, dialog } from 'electron';
 import path from 'node:path';
+import fs from 'node:fs';
+import Database from 'better-sqlite3';
 import { createBibleManager } from '../bible/bibleManager.js';
+import { getMeta } from '../bible/schema.js';
 import { getVerse, getChapter, expandReference, searchKeyword } from '../bible/bibleQuery.js';
 import { fetchCatalog, downloadPack } from '../bible/bibleCatalog.js';
 import { parseReference } from '../../shared/bible/referenceParser.js';
@@ -76,6 +79,52 @@ export function registerBibleHandlers() {
       return { success: true, translation: registered };
     } catch (error) {
       console.error('Failed to install translation:', error);
+      return { success: false, error: error.message };
+    }
+  });
+
+  // Import a translation from a local .sqlite pack already in the internal
+  // schema (no parsing). Opens a file picker, validates, copies, registers.
+  ipcMain.handle('bible:translations:sideload', async () => {
+    try {
+      const picked = await dialog.showOpenDialog({
+        title: 'Import Bible pack',
+        filters: [{ name: 'Bible pack', extensions: ['sqlite', 'sqlite3', 'db'] }],
+        properties: ['openFile'],
+      });
+      if (picked.canceled || !picked.filePaths?.length) {
+        return { success: false, cancelled: true };
+      }
+      const src = picked.filePaths[0];
+
+      // Read meta from the picked pack and verify it has verses.
+      const probe = new Database(src, { readonly: true, fileMustExist: true });
+      let meta;
+      let verseCount = 0;
+      try {
+        meta = getMeta(probe);
+        verseCount = probe.prepare('SELECT COUNT(*) AS n FROM verses').get().n;
+      } finally {
+        probe.close();
+      }
+      if (!verseCount) throw new Error('That file has no verses (not a Bible pack).');
+
+      const id = String(meta.id || path.basename(src).replace(/\.[^.]+$/, '')).toLowerCase();
+      if (!id) throw new Error('Pack is missing an id.');
+
+      const mgr = getManager();
+      const dest = path.join(mgr.dataDir, `${id}.sqlite`);
+      fs.copyFileSync(src, dest);
+      const registered = mgr.registerTranslation({
+        id,
+        name: meta.name || id,
+        language: meta.language || null,
+        abbreviation: meta.abbreviation || null,
+        file: dest,
+      });
+      return { success: true, translation: registered };
+    } catch (error) {
+      console.error('Sideload failed:', error);
       return { success: false, error: error.message };
     }
   });
