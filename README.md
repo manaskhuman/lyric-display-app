@@ -6,7 +6,7 @@
 
 Real-time lyric control and multi-output display for live events, worship services, streaming, and production environments.
 
-**Version:** 7.0.2 · **License:** GPL-3.0-or-later
+**Version:** 7.0.3 · **License:** GPL-3.0-or-later
 
 [Download LyricDisplay](https://github.com/PeterAlaks/lyric-display-app/releases/latest) · [Installation guide](INSTALLATION.md) · [Contributing](CONTRIBUTING.md) · [Architecture map](docs/PROJECT_STRUCTURE.md)
 
@@ -105,6 +105,7 @@ NDI development uses the separate [lyricdisplay-ndi](https://github.com/PeterAla
 | [HTTP API](docs/openapi.yaml) | REST routes and schemas |
 | [Realtime API](docs/asyncapi.yaml) | Socket.IO events and payloads |
 | [LyricDisplay Song format](docs/LDSONG_FORMAT.md) | The `.ldsong` structured song file specification |
+| [LyricDisplay Schedule format](docs/LDSCH_FORMAT.md) | The `.ldsch` timer schedule specification, schedule links and schedule sources |
 | [Cross-platform builds](docs/crossplatformbuilds.md) | Platform packaging notes |
 | [Release recovery](docs/RELEASE_RECOVERY.md) | Update rehearsal, schema compatibility, and rollback |
 

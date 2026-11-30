@@ -400,6 +400,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   display: {
     getProjectionState: () => ipcRenderer.invoke('display:get-projection-state'),
+    onProjectionStateChanged: (callback) => {
+      const channel = 'display:projection-state-changed';
+      const handler = (_event, payload) => callback?.(payload);
+      ipcRenderer.on(channel, handler);
+      return () => ipcRenderer.removeListener(channel, handler);
+    },
     projectOutput: (payload) => ipcRenderer.invoke('display:project-output', payload),
     stopProjection: (payload) => ipcRenderer.invoke('display:stop-projection', payload),
     openOutputWindow: (outputKey) => ipcRenderer.invoke('display:open-output-window', { outputKey }),
@@ -408,6 +414,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getAll: () => ipcRenderer.invoke('display:get-all'),
     getPrimary: () => ipcRenderer.invoke('display:get-primary'),
     getById: (displayId) => ipcRenderer.invoke('display:get-by-id', { displayId }),
+  },
+  scheduleImport: {
+    take: () => ipcRenderer.invoke('schedule-import:take'),
+    onPending: (callback) => {
+      const channel = 'schedule-import:pending';
+      const handler = () => callback?.();
+      ipcRenderer.on(channel, handler);
+      return () => ipcRenderer.removeListener(channel, handler);
+    },
+    getSource: () => ipcRenderer.invoke('schedule-source:get'),
+    setSource: (payload) => ipcRenderer.invoke('schedule-source:set', payload),
+    clearSource: () => ipcRenderer.invoke('schedule-source:clear'),
+    checkSource: (payload) => ipcRenderer.invoke('schedule-source:check', payload),
   },
   setlist: {
     save: (setlistData, defaultName) => ipcRenderer.invoke('setlist:save', { setlistData, defaultName }),
