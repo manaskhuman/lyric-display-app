@@ -6,7 +6,7 @@
 
 Real-time lyric control and multi-output display for live events, worship services, streaming, and production environments.
 
-**Version:** 7.0.7 · **License:** GPL-3.0-or-later
+**Version:** 7.0.8 · **License:** GPL-3.0-or-later
 
 [Download LyricDisplay](https://github.com/PeterAlaks/lyric-display-app/releases/latest) · [Installation guide](INSTALLATION.md) · [Contributing](CONTRIBUTING.md) · [Architecture map](docs/PROJECT_STRUCTURE.md)
 
@@ -22,7 +22,7 @@ Key capabilities include:
 - Text, LRC, Markdown, RTF, and DOCX imports, plus `.ldset` setlists and `.ldsch` event schedules.
 - A keyboard-first local file navigator with instant filename/path search, forgiving lyric search and previews for LDSONG/TXT/LRC songs, recent files, and watched source folders.
 - A compact indexed-folder save picker with keyboard navigation, safe overwrite confirmation, and an optional native Save As escape hatch.
-- Bounded indexing safeguards: up to 10 focused source folders, 512 MB of supported files per folder, and capped searchable TXT/LRC content memory.
+- Bounded indexing safeguards: up to 20 focused source folders, 512 MB of supported files per folder, and capped searchable TXT/LRC content memory.
 - Built-in song editing, translation grouping, timestamps, search, autoplay, and lyric video export.
 - Presentation-clicker and keyboard-first live control, Shift + letter section jumps, a broadcast-style live tally, and a live/next status bar.
 - Reusable song parts (write a chorus, bridge, tag, or verse once and repeat it with a bare marker), and setlists that can repeat a song.
